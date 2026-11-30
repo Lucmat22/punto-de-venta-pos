@@ -1,11 +1,6 @@
 'use strict';
 
-/**
- * catalog.js — Catálogo ficticio de productos de tecnología.
- * Inspirado en el tipo de mercadería de una tienda real de tecnología
- * en Quito (Tegnamax), pero con datos 100% ficticios para el portafolio.
- * Precios en dólares (USD), sin IVA incluido: el IVA se calcula al cobrar.
- */
+
 
 const PRODUCTS = Object.freeze([
   { sku: 'TEG001', nombre: 'Laptop Lenovo IdeaPad Slim 3 15.6"', precio: 529.99, stock: 8 },

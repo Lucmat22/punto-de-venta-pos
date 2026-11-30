@@ -1,26 +1,6 @@
 'use strict';
 
-/**
- * cli.js — Interfaz de línea de comandos (readline, sin dependencias).
- *
- * Uso interactivo:   node cli.js
- * Uso programado:    printf 'agregar TEG002 2\ncobrar efectivo 50\nsalir\n' | node cli.js
- *
- * Comandos:
- *   productos                     Lista el catálogo
- *   agregar <SKU> [cantidad]      Agrega al carrito (valida stock)
- *   quitar <SKU>                  Quita un producto del carrito
- *   cantidad <SKU> <n>            Fija la cantidad de un ítem
- *   carrito                       Muestra el carrito y su subtotal
- *   cobrar efectivo <recibido> [descuento%]   Ej.: cobrar efectivo 100 10%
- *   cobrar tarjeta [descuento%]               Ej.: cobrar tarjeta 5%
- *   corte                         Corte de caja del día
- *   ayuda                         Esta ayuda
- *   salir                         Termina
- *
- * Variable de entorno POS_DATA_FILE: ruta del JSON de ventas
- * (por defecto: data/ventas.json junto a este archivo).
- */
+
 
 const readline = require('node:readline');
 const path = require('node:path');
@@ -77,7 +57,7 @@ function createSession({ store = new SalesStore(DATA_FILE), out = console.log } 
     return sale;
   }
 
-  /** Procesa una línea de comando. Devuelve false si se debe terminar. */
+
   function handle(line) {
     const parts = line.trim().split(/\s+/).filter(Boolean);
     if (parts.length === 0) return true;

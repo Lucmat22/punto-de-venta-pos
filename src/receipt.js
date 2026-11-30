@@ -2,13 +2,7 @@
 
 const { toCents, formatMoney } = require('./money');
 
-/**
- * receipt.js — Comprobante de venta.
- * Una venta es un objeto plano (JSON) y de él se derivan dos salidas:
- *   - toJSON(sale): el comprobante estructurado (para sistemas / FactuMat-like).
- *   - formatReceipt(sale): texto plano de 42 columnas, listo para imprimir
- *     en una impresora térmica típica de punto de venta.
- */
+
 
 const WIDTH = 42;
 
@@ -28,10 +22,7 @@ function center(text) {
   return ' '.repeat(pad) + t;
 }
 
-/**
- * Construye el objeto de venta (comprobante en memoria).
- * @param {{numero:number, fecha?:Date|string, cart:object, totals:object, payment:object}} args
- */
+
 function buildSale({ numero, fecha = new Date(), cart, totals, payment }) {
   if (!Number.isInteger(numero) || numero <= 0) {
     throw new Error('El número de comprobante debe ser un entero positivo.');

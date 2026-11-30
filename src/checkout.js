@@ -2,27 +2,10 @@
 
 const { toCents, toDollars } = require('./money');
 
-/** IVA vigente en Ecuador: 15%. */
+
 const IVA_RATE = 0.15;
 
-/**
- * checkout.js — Cobro: subtotal, descuento opcional, IVA y pago.
- *
- * Orden de cálculo (todo en centavos enteros, redondeo half up):
- *   1. subtotal  = Σ precio × cantidad
- *   2. descuento = round(subtotal × porcentajeDescuento / 100)   [opcional, 0–100%]
- *   3. base      = subtotal − descuento        (base imponible)
- *   4. IVA       = round(base × 0.15)
- *   5. total     = base + IVA
- *
- * Pago:
- *   - efectivo: el cliente entrega `montoRecibido`; debe ser >= total y
- *     se calcula el cambio (vuelto) = recibido − total.
- *   - tarjeta: se cobra exactamente el total; no hay cambio.
- *
- * Ejemplo documentado: producto de $100.00, sin descuento →
- * subtotal $100.00, IVA $15.00, total $115.00.
- */
+
 function calculateTotals(cart, { descuentoPorcentaje = 0 } = {}) {
   if (!cart || typeof cart.isEmpty !== 'function' || cart.isEmpty()) {
     throw new Error('No se puede cobrar un carrito vacío.');
@@ -54,12 +37,7 @@ function calculateTotals(cart, { descuentoPorcentaje = 0 } = {}) {
   };
 }
 
-/**
- * Procesa el pago sobre unos totales ya calculados.
- * @param {object} totals resultado de calculateTotals()
- * @param {{metodo:'efectivo'|'tarjeta', montoRecibido?:number}} payment
- * @returns {{metodo:string, montoRecibido:number, cambio:number, cambioCents:number}}
- */
+
 function processPayment(totals, payment = {}) {
   const metodo = payment.metodo;
   if (metodo !== 'efectivo' && metodo !== 'tarjeta') {
@@ -74,7 +52,6 @@ function processPayment(totals, payment = {}) {
       cambioCents: 0,
     };
   }
-  // efectivo
   if (typeof payment.montoRecibido !== 'number' || !Number.isFinite(payment.montoRecibido)) {
     throw new Error('Para pago en efectivo indique el monto recibido.');
   }

@@ -3,21 +3,14 @@
 const { findBySku } = require('./catalog');
 const { toCents } = require('./money');
 
-/**
- * cart.js — Carrito de compras con validación de stock.
- * No conoce impuestos ni pagos: solo acumula ítems válidos.
- */
+
 class Cart {
   constructor() {
-    /** @type {Map<string, {sku:string, nombre:string, precio:number, cantidad:number}>} */
+
     this._items = new Map();
   }
 
-  /**
-   * Agrega `cantidad` unidades del producto `sku`.
-   * Lanza Error si el SKU no existe, la cantidad no es un entero positivo
-   * o la cantidad acumulada supera el stock disponible.
-   */
+
   add(sku, cantidad = 1) {
     const product = findBySku(sku);
     if (!product) throw new Error(`Producto no encontrado: ${sku}`);
@@ -42,7 +35,7 @@ class Cart {
     return this;
   }
 
-  /** Quita por completo un producto del carrito. */
+
   remove(sku) {
     const key = typeof sku === 'string' ? sku.trim().toUpperCase() : sku;
     if (!this._items.delete(key)) {
@@ -51,7 +44,7 @@ class Cart {
     return this;
   }
 
-  /** Fija la cantidad exacta de un ítem (0 lo elimina), validando stock. */
+
   setQuantity(sku, cantidad) {
     if (!Number.isInteger(cantidad) || cantidad < 0) {
       throw new Error('La cantidad debe ser un entero mayor o igual a 0.');
@@ -63,7 +56,6 @@ class Cart {
     }
     const existing = this._items.get(key);
     if (existing) this._items.delete(key);
-    // Reutiliza add() para validar existencia y stock sobre el total nuevo.
     try {
       this.add(key, cantidad);
     } catch (err) {
@@ -82,12 +74,12 @@ class Cart {
     return this._items.size === 0;
   }
 
-  /** Ítems como arreglo (copias), en orden de ingreso. */
+
   items() {
     return [...this._items.values()].map(({ stock, ...rest }) => ({ ...rest }));
   }
 
-  /** Subtotal del carrito en centavos enteros (sin IVA ni descuento). */
+
   subtotalCents() {
     let total = 0;
     for (const item of this._items.values()) {

@@ -4,18 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { toCents, toDollars } = require('./money');
 
-/**
- * salesStore.js — Registro de ventas del día con persistencia JSON
- * y corte de caja.
- *
- * El archivo de ventas es un arreglo JSON de comprobantes (ver receipt.js).
- * En producción esto sería una base de datos; para esta demo la
- * persistencia en archivo mantiene el proyecto en cero dependencias
- * y hace el corte de caja trivial de auditar: es la suma de los
- * comprobantes emitidos.
- */
+
 class SalesStore {
-  /** @param {string} filePath ruta del JSON de ventas (se crea si no existe) */
+
   constructor(filePath) {
     if (!filePath) throw new Error('SalesStore requiere la ruta del archivo de ventas.');
     this.filePath = filePath;
@@ -35,13 +26,13 @@ class SalesStore {
     fs.writeFileSync(this.filePath, JSON.stringify(sales, null, 2) + '\n', 'utf8');
   }
 
-  /** Siguiente número secuencial de comprobante (1, 2, 3, …). */
+
   nextNumber() {
     const sales = this._readAll();
     return sales.reduce((max, s) => Math.max(max, s.numero || 0), 0) + 1;
   }
 
-  /** Guarda un comprobante ya emitido y lo devuelve. */
+
   register(sale) {
     const sales = this._readAll();
     if (sales.some((s) => s.numero === sale.numero)) {
@@ -57,12 +48,7 @@ class SalesStore {
   }
 }
 
-/**
- * Corte de caja de un día (fecha 'YYYY-MM-DD', por defecto hoy en UTC
- * según la fecha ISO del comprobante).
- * Suma en centavos enteros para que el corte cuadre al centavo con
- * la suma de los comprobantes.
- */
+
 function dailyCut(sales, fecha = new Date().toISOString().slice(0, 10)) {
   const delDia = sales.filter((s) => typeof s.fecha === 'string' && s.fecha.slice(0, 10) === fecha);
 
